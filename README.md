@@ -27,6 +27,11 @@ Este projeto foi construído pensando na separação de responsabilidades, códi
 
 ---
 
+## 🌐 Demonstração ao Vivo
+
+A aplicação está publicada e pode ser testada diretamente através do link abaixo:
+**[Acessar Encurtador de Links](https://encurtador.tryasp.net/)**
+
 ## 💻 Como rodar o projeto localmente
 
 ### Pré-requisitos
