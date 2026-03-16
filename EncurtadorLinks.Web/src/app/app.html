@@ -1,0 +1,35 @@
+<div class="stars"></div>
+<div class="container">
+  <div class="card">
+    <h1>Encurtador de URL</h1>
+    <p>Encurte seus links instantaneamente.</p>
+
+    <div class="input-group">
+      <input
+        type="text"
+        [(ngModel)]="urlOriginal"
+        placeholder="Cole a URL aqui"
+        [disabled]="carregando()"
+        (keyup.enter)="aoEncurtar()"
+      />
+      <button (click)="aoEncurtar()" [disabled]="carregando() || !urlOriginal()">
+        {{ carregando() ? '...' : 'Encurtar' }}
+      </button>
+    </div>
+
+    <div *ngIf="erro()" class="error">
+      {{ erro() }}
+    </div>
+
+    <div *ngIf="urlCurta()" class="result">
+      <p>Resultado:</p>
+      <div class="short-link">
+        <a [href]="urlCurta()" target="_blank">{{ urlCurta() }}</a>
+        <button (click)="copiarParaAreaTransferencia()" title="Copiar">📋</button>
+      </div>
+    </div>
+    <div *ngIf="copiado()" class="toast">
+      Copiado com sucesso!
+    </div>
+  </div>
+</div>
