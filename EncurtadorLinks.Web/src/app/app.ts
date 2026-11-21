@@ -15,12 +15,13 @@ export class App {
   urlCurta = signal('');
   erro = signal('');
   carregando = signal(false);
+  copiado = signal(false);
 
   constructor(private urlService: UrlService) {}
 
   aoEncurtar() {
     if (!this.urlOriginal()) return;
-    
+
     this.carregando.set(true);
     this.erro.set('');
     this.urlCurta.set('');
@@ -38,11 +39,10 @@ export class App {
     });
   }
 
-  copiado = signal(false);
-
   copiarParaAreaTransferencia() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(this.urlCurta())
+      navigator.clipboard
+        .writeText(this.urlCurta())
         .then(() => this.mostrarToast())
         .catch(() => this.fallbackCopiar());
     } else {
@@ -51,16 +51,14 @@ export class App {
   }
 
   fallbackCopiar() {
-    
-    const textArea = document.createElement("textarea");
+    const textArea = document.createElement('textarea');
     textArea.value = this.urlCurta();
-    
-    
-    textArea.style.top = "0";
-    textArea.style.left = "0";
-    textArea.style.position = "fixed";
-    textArea.style.opacity = "0";
-    
+
+    textArea.style.top = '0';
+    textArea.style.left = '0';
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+
     document.body.appendChild(textArea);
     textArea.focus();
     textArea.select();

@@ -1,5 +1,4 @@
-<div class="stars"></div>
-<div class="container">
+<main class="container">
   <div class="card">
     <h1>Encurtador de URL</h1>
     <p>Encurte seus links instantaneamente.</p>
@@ -12,7 +11,11 @@
         [disabled]="carregando()"
         (keyup.enter)="aoEncurtar()"
       />
-      <button (click)="aoEncurtar()" [disabled]="carregando() || !urlOriginal()">
+      <button
+        class="btn-primary"
+        (click)="aoEncurtar()"
+        [disabled]="carregando() || !urlOriginal()"
+      >
         {{ carregando() ? '...' : 'Encurtar' }}
       </button>
     </div>
@@ -22,14 +25,29 @@
     </div>
 
     <div *ngIf="urlCurta()" class="result">
-      <p>Resultado:</p>
+      <p>Resultado</p>
       <div class="short-link">
         <a [href]="urlCurta()" target="_blank">{{ urlCurta() }}</a>
         <button (click)="copiarParaAreaTransferencia()" title="Copiar">📋</button>
       </div>
     </div>
+
     <div *ngIf="copiado()" class="toast">
       Copiado com sucesso!
     </div>
   </div>
-</div>
+</main>
+
+<footer class="footer">
+  <a
+    href="https://www.rogerfr.dev/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="footer-link"
+    title="Roger Fernandes | Desenvolvedor Full Stack .NET & Angular"
+  >
+    <span>Desenvolvido por</span>
+    <strong>Roger Fernandes</strong>
+    <span class="footer-arrow" aria-hidden="true">↗</span>
+  </a>
+</footer>
